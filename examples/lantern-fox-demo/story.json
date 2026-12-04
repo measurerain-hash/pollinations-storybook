@@ -1,0 +1,49 @@
+{
+  "title": "The Lantern Fox",
+  "subtitle": "A small light for the longest night.",
+  "dedication": "For everyone who keeps a small light on.",
+  "characters": "Milo, a small rust-orange fox with a cream chest, a patched moss-green scarf, bright dark eyes, and a brass lantern with a star-shaped handle.",
+  "spreads": [
+    {
+      "heading": "The Lantern in the Ferns",
+      "text": "On the edge of the sleeping forest, a small fox named Milo finds a lantern half buried in the ferns. It is still warm. When he lifts it, a moth circles the glass twice, then flies toward the dark trees as if it expects him to follow.",
+      "imagePrompt": "a small rust-orange fox with a cream chest and a patched green scarf lifts a brass lantern from a bed of ferns at dusk, a pale moth circling the glass, deep blue forest behind"
+    },
+    {
+      "heading": "A Path of Warm Light",
+      "text": "Milo follows the moth down a path he has never noticed before. The lantern makes a small pool of gold around his paws. At the edge of the pool, the shadows lean in, curious but not unkind. He walks slowly and lets them look.",
+      "imagePrompt": "a small fox with a brass lantern walks a narrow forest path at night, a pool of warm gold light around his paws, curious shadows between tall trees, a moth leading the way"
+    },
+    {
+      "heading": "The Whispering Bridge",
+      "text": "The path ends at a bridge made of woven branches. The bridge whispers when Milo steps on it. \"Who goes there?\" it asks. \"Milo,\" he says. \"I am looking for the moth's home.\" The bridge creaks, thought about it, and lets him pass.",
+      "imagePrompt": "a small fox with a lantern stands on a bridge woven from living branches over a dark stream, the bridge curves like a whisper, moonlight and warm lantern glow, soft gouache"
+    },
+    {
+      "heading": "The Moonlit Garden",
+      "text": "On the other side, a garden opens under the moon. Hundreds of moths dance above the flowers, and every flower holds a tiny light. Milo sets the lantern down. The moths gather around it, and for a moment the whole garden beats like a single heart.",
+      "imagePrompt": "a small fox in a green scarf sets a brass lantern among moonlit flowers, hundreds of pale moths dancing above, each flower holding a tiny light, wide magical garden"
+    },
+    {
+      "heading": "The Storm Arrives",
+      "text": "Then the wind changes. Clouds swallow the moon. The little lights flicker and dive for cover. Milo holds the lantern high, but the rain comes anyway. He is small and the storm is large, and for a moment he does not know what to do.",
+      "imagePrompt": "a small fox holds a brass lantern high in a sudden night storm, rain slanting across a moonlit garden, moths sheltering under leaves, dramatic wind and dark clouds"
+    },
+    {
+      "heading": "Home Before Morning",
+      "text": "Milo remembers the bridge, the path, the ferns. He does not run. He walks, one careful step at a time, and the lantern keeps a small circle of gold around him. By the time he reaches his door, the storm has softened to rain, and the moth is waiting on the step.",
+      "imagePrompt": "a small fox with a brass lantern reaches a round wooden door at the edge of the forest in soft rain, a pale moth waiting on the step, warm window light, gentle dawn"
+    }
+  ],
+  "meta": {
+    "theme": "The Lantern Fox",
+    "age": "6-8",
+    "art": "gouache",
+    "pages": 6,
+    "demo": true,
+    "textModel": "openai/gpt-5.4-nano",
+    "imageModel": "tongyi-mai/z-image-turbo",
+    "ttsModel": "openai/tts-1",
+    "generatedAt": "2026-12-04T14:20:26.617Z"
+  }
+}

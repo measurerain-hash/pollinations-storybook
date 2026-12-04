@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A small light for the longest night.">
+<title>The Lantern Fox · Storybook Studio</title>
+<style>
+  :root {
+    --paper: #f7efe1;
+    --card: #fffdf8;
+    --ink: #2f2a24;
+    --accent: #c2683f;
+    --soft: #8aa07a;
+    --glow: #f2c879;
+    --line: #d9c9b2;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 50;
+    opacity: .16;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(0,0,0,.08) 0 1px, transparent 1px),
+      radial-gradient(circle at 70% 60%, rgba(0,0,0,.05) 0 1px, transparent 1px);
+    background-size: 7px 7px, 11px 11px;
+    mix-blend-mode: multiply;
+  }
+  button, a { -webkit-tap-highlight-color: transparent; }
+  button { font: inherit; cursor: pointer; }
+  a { color: var(--accent); }
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+  .cover {
+    min-height: 100vh;
+    min-height: 100svh;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: clamp(24px, 5vw, 64px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: clamp(24px, 5vw, 64px);
+    align-items: center;
+  }
+  .cover-copy { max-width: 560px; }
+  .eyebrow {
+    margin: 0 0 18px;
+    font: 600 .72rem/1.4 ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(3rem, 8vw, 6.4rem);
+    line-height: .95;
+    letter-spacing: -.04em;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  .subtitle {
+    margin: 24px 0 0;
+    font-size: clamp(1.2rem, 2.1vw, 1.6rem);
+    line-height: 1.35;
+    opacity: .82;
+    text-wrap: balance;
+  }
+  .dedication {
+    margin: 28px 0 0;
+    font-size: .95rem;
+    font-style: italic;
+    opacity: .62;
+  }
+  .primary {
+    margin-top: 36px;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    border: 0;
+    border-radius: 999px;
+    padding: 16px 26px;
+    background: var(--accent);
+    color: #fffaf2;
+    font: 600 1rem/1 ui-sans-serif, system-ui, sans-serif;
+    box-shadow: 0 12px 30px rgba(47,42,36,.18);
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .primary:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(47,42,36,.24); }
+  .primary span { font-size: 1.2em; }
+  .made-with {
+    margin: 22px 0 0;
+    font: 500 .8rem/1.4 ui-sans-serif, system-ui, sans-serif;
+    opacity: .55;
+  }
+  .cover-art {
+    aspect-ratio: 4 / 3;
+    border-radius: 28px;
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 30px 80px rgba(47,42,36,.22), 0 2px 0 rgba(255,255,255,.6) inset;
+    border: 1px solid rgba(47,42,36,.12);
+    position: relative;
+    overflow: hidden;
+  }
+  .cover-art::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,.10), transparent 40%, rgba(0,0,0,.08));
+  }
+  .book { max-width: 1180px; margin: 0 auto; padding: clamp(18px, 4vw, 48px); }
+  .book-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 22px;
+  }
+  .ghost {
+    border: 1px solid rgba(47,42,36,.16);
+    background: transparent;
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 10px 16px;
+    font: 600 .8rem/1 ui-sans-serif, system-ui, sans-serif;
+    opacity: .75;
+  }
+  .ghost:hover { opacity: 1; }
+  .book-title {
+    margin: 0;
+    font-size: .95rem;
+    font-weight: 600;
+    letter-spacing: .01em;
+    opacity: .7;
+    text-align: center;
+  }
+  .counter {
+    margin: 0;
+    font: 600 .78rem/1 ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: .12em;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .spreads { position: relative; }
+  .spread {
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    min-height: min(68vh, 620px);
+    background: var(--card);
+    border-radius: 26px;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(47,42,36,.16), 0 1px 0 rgba(255,255,255,.8) inset;
+    border: 1px solid rgba(47,42,36,.10);
+  }
+  .page { min-width: 0; }
+  .image-page { position: relative; background: var(--soft); }
+  .image-page img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    min-height: 100%;
+  }
+  .image-page::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    box-shadow: inset -20px 0 40px rgba(47,42,36,.08);
+    pointer-events: none;
+  }
+  .text-page {
+    padding: clamp(28px, 5vw, 64px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .page-kicker {
+    margin: 0 0 16px;
+    font: 700 .7rem/1 ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  h2 {
+    margin: 0 0 20px;
+    font-size: clamp(1.7rem, 3.4vw, 2.8rem);
+    line-height: 1.05;
+    letter-spacing: -.02em;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  .story-text {
+    margin: 0;
+    font-size: clamp(1.05rem, 1.45vw, 1.22rem);
+    line-height: 1.8;
+    max-width: 42ch;
+  }
+  .story-text::first-letter {
+    float: left;
+    font-size: 3.4em;
+    line-height: .8;
+    padding: .06em .12em 0 0;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .audio-btn {
+    align-self: flex-start;
+    margin-top: 28px;
+    border: 1px solid rgba(194,104,63,.4);
+    background: rgba(194,104,63,.08);
+    color: var(--accent);
+    border-radius: 999px;
+    padding: 10px 16px;
+    font: 600 .82rem/1 ui-sans-serif, system-ui, sans-serif;
+  }
+  .audio-btn:hover { background: rgba(194,104,63,.14); }
+  .book-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 26px;
+  }
+  .nav-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid rgba(47,42,36,.14);
+    background: var(--card);
+    color: var(--ink);
+    font-size: 1.3rem;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+    transition: transform .15s ease, background .15s ease;
+  }
+  .nav-btn:hover { transform: translateY(-2px); background: var(--paper); }
+  .dots { display: flex; align-items: center; gap: 8px; }
+  .dots button {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 0;
+    padding: 0;
+    background: rgba(47,42,36,.18);
+    transition: width .18s ease, background .18s ease;
+  }
+  .dots button.active {
+    width: 26px;
+    border-radius: 999px;
+    background: var(--accent);
+  }
+  .book-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 18px;
+    margin-top: 28px;
+    font: 500 .76rem/1.4 ui-sans-serif, system-ui, sans-serif;
+    opacity: .5;
+  }
+  .book-footer a { color: inherit; }
+
+  @media (max-width: 820px) {
+    .cover { grid-template-columns: 1fr; padding-top: 28px; }
+    .cover-art { order: -1; aspect-ratio: 16 / 10; }
+    .spread { grid-template-columns: 1fr; min-height: 0; }
+    .image-page img { min-height: 0; aspect-ratio: 4 / 3; }
+    .text-page { padding: 28px 24px 36px; }
+    .book-top { flex-wrap: wrap; }
+    .book-title { order: 3; width: 100%; text-align: left; }
+  }
+
+  @media print {
+    @page { size: landscape; margin: 12mm; }
+    body { background: #fff; }
+    body::before { display: none; }
+    .cover, .spread { break-after: page; page-break-after: always; }
+    .cover { min-height: auto; padding: 0; grid-template-columns: 1fr 1fr; }
+    .book { padding: 0; }
+    .book-top, .book-nav, .book-footer, .audio-btn, .primary, .made-with { display: none !important; }
+    .spread[hidden] { display: grid !important; }
+    .spread { box-shadow: none; border: 1px solid #ddd; border-radius: 0; min-height: 170mm; }
+    .image-page img { min-height: 170mm; }
+    .text-page { padding: 18mm; }
+    .story-text { font-size: 13pt; line-height: 1.6; }
+    h2 { font-size: 24pt; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<section class="cover" id="cover">
+  <div class="cover-copy">
+    <p class="eyebrow">A 6-spread storybook · ages 6-8</p>
+    <h1>The Lantern Fox</h1>
+    <p class="subtitle">A small light for the longest night.</p>
+    <p class="dedication">For everyone who keeps a small light on.</p>
+    <button type="button" class="primary" id="open-book">Open the book <span>→</span></button>
+    <p class="made-with">Made with <a href="https://pollinations.ai/?ref=storybook-studio">Pollinations</a> · demo mode</p>
+  </div>
+  <div class="cover-art" style="background-image:url('images/spread-1.svg')" role="img" aria-label="Cover illustration"></div>
+</section>
+
+<main class="book" id="book" hidden>
+  <header class="book-top">
+    <button type="button" class="ghost" id="back-cover">← Cover</button>
+    <p class="book-title">The Lantern Fox</p>
+    <p class="counter" id="counter">1 / 6</p>
+  </header>
+  <div class="spreads" id="spreads">
+    <article class="spread" data-index="0" >
+  <div class="page image-page">
+    <img src="images/spread-1.svg" alt="Illustration for The Lantern in the Ferns" loading="eager">
+  </div>
+  <div class="page text-page">
+    <p class="page-kicker">Spread 1</p>
+    <h2>The Lantern in the Ferns</h2>
+    <p class="story-text">On the edge of the sleeping forest, a small fox named Milo finds a lantern half buried in the ferns. It is still warm. When he lifts it, a moth circles the glass twice, then flies toward the dark trees as if it expects him to follow.</p>
+    
+  </div>
+</article>
+<article class="spread" data-index="1" hidden>
+  <div class="page image-page">
+    <img src="images/spread-2.svg" alt="Illustration for A Path of Warm Light" loading="lazy">
+  </div>
+  <div class="page text-page">
+    <p class="page-kicker">Spread 2</p>
+    <h2>A Path of Warm Light</h2>
+    <p class="story-text">Milo follows the moth down a path he has never noticed before. The lantern makes a small pool of gold around his paws. At the edge of the pool, the shadows lean in, curious but not unkind. He walks slowly and lets them look.</p>
+    
+  </div>
+</article>
+<article class="spread" data-index="2" hidden>
+  <div class="page image-page">
+    <img src="images/spread-3.svg" alt="Illustration for The Whispering Bridge" loading="lazy">
+  </div>
+  <div class="page text-page">
+    <p class="page-kicker">Spread 3</p>
+    <h2>The Whispering Bridge</h2>
+    <p class="story-text">The path ends at a bridge made of woven branches. The bridge whispers when Milo steps on it. &quot;Who goes there?&quot; it asks. &quot;Milo,&quot; he says. &quot;I am looking for the moth&#39;s home.&quot; The bridge creaks, thought about it, and lets him pass.</p>
+    
+  </div>
+</article>
+<article class="spread" data-index="3" hidden>
+  <div class="page image-page">
+    <img src="images/spread-4.svg" alt="Illustration for The Moonlit Garden" loading="lazy">
+  </div>
+  <div class="page text-page">
+    <p class="page-kicker">Spread 4</p>
+    <h2>The Moonlit Garden</h2>
+    <p class="story-text">On the other side, a garden opens under the moon. Hundreds of moths dance above the flowers, and every flower holds a tiny light. Milo sets the lantern down. The moths gather around it, and for a moment the whole garden beats like a single heart.</p>
+    
+  </div>
+</article>
+<article class="spread" data-index="4" hidden>
+  <div class="page image-page">
+    <img src="images/spread-5.svg" alt="Illustration for The Storm Arrives" loading="lazy">
+  </div>
+  <div class="page text-page">
+    <p class="page-kicker">Spread 5</p>
+    <h2>The Storm Arrives</h2>
+    <p class="story-text">Then the wind changes. Clouds swallow the moon. The little lights flicker and dive for cover. Milo holds the lantern high, but the rain comes anyway. He is small and the storm is large, and for a moment he does not know what to do.</p>
+    
+  </div>
+</article>
+<article class="spread" data-index="5" hidden>
+  <div class="page image-page">
+    <img src="images/spread-6.svg" alt="Illustration for Home Before Morning" loading="lazy">
+  </div>
+  <div class="page text-page">
+    <p class="page-kicker">Spread 6</p>
+    <h2>Home Before Morning</h2>
+    <p class="story-text">Milo remembers the bridge, the path, the ferns. He does not run. He walks, one careful step at a time, and the lantern keeps a small circle of gold around him. By the time he reaches his door, the storm has softened to rain, and the moth is waiting on the step.</p>
+    
+  </div>
+</article>
+  </div>
+  <nav class="book-nav" aria-label="Story navigation">
+    <button type="button" class="nav-btn" id="prev" aria-label="Previous spread">←</button>
+    <div class="dots" id="dots"><button type="button" data-index="0" aria-label="Go to spread 1"></button><button type="button" data-index="1" aria-label="Go to spread 2"></button><button type="button" data-index="2" aria-label="Go to spread 3"></button><button type="button" data-index="3" aria-label="Go to spread 4"></button><button type="button" data-index="4" aria-label="Go to spread 5"></button><button type="button" data-index="5" aria-label="Go to spread 6"></button></div>
+    <button type="button" class="nav-btn" id="next" aria-label="Next spread">→</button>
+  </nav>
+  <footer class="book-footer">
+    <span>Storybook Studio · Warm gouache</span>
+    <a href="https://pollinations.ai/?ref=storybook-studio">Made with Pollinations</a>
+  </footer>
+</main>
+
+<script>
+(() => {
+  const cover = document.getElementById("cover");
+  const book = document.getElementById("book");
+  const spreads = [...document.querySelectorAll(".spread")];
+  const prev = document.getElementById("prev");
+  const next = document.getElementById("next");
+  const counter = document.getElementById("counter");
+  const dots = document.getElementById("dots");
+  const open = document.getElementById("open-book");
+  const back = document.getElementById("back-cover");
+  let index = 0;
+  let currentAudio = null;
+  let touchX = null;
+
+  const dotButtons = spreads.map((_, i) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.setAttribute("aria-label", "Go to spread " + (i + 1));
+    button.addEventListener("click", () => show(i));
+    dots.appendChild(button);
+    return button;
+  });
+
+  function stopAudio() {
+    if (currentAudio) {
+      currentAudio.pause();
+      currentAudio.currentTime = 0;
+      currentAudio = null;
+    }
+    document.querySelectorAll(".audio-btn").forEach((button) => {
+      button.textContent = "▶ Read aloud";
+    });
+  }
+
+  function show(nextIndex) {
+    index = Math.max(0, Math.min(spreads.length - 1, nextIndex));
+    spreads.forEach((spread, i) => {
+      spread.hidden = i !== index;
+    });
+    counter.textContent = (index + 1) + " / " + spreads.length;
+    dotButtons.forEach((dot, i) => dot.classList.toggle("active", i === index));
+    prev.disabled = index === 0;
+    next.disabled = index === spreads.length - 1;
+    prev.style.opacity = prev.disabled ? ".35" : "1";
+    next.style.opacity = next.disabled ? ".35" : "1";
+    stopAudio();
+  }
+
+  function openBook() {
+    cover.hidden = true;
+    book.hidden = false;
+    document.body.classList.add("reading");
+    show(0);
+    book.scrollIntoView({ block: "start" });
+  }
+
+  function closeBook() {
+    book.hidden = true;
+    cover.hidden = false;
+    document.body.classList.remove("reading");
+    stopAudio();
+    cover.scrollIntoView({ block: "start" });
+  }
+
+  open.addEventListener("click", openBook);
+  back.addEventListener("click", closeBook);
+  prev.addEventListener("click", () => show(index - 1));
+  next.addEventListener("click", () => show(index + 1));
+
+  document.addEventListener("keydown", (event) => {
+    if (book.hidden) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openBook();
+      }
+      return;
+    }
+    if (event.key === "ArrowRight") { event.preventDefault(); show(index + 1); }
+    if (event.key === "ArrowLeft") { event.preventDefault(); show(index - 1); }
+    if (event.key === "Home") { event.preventDefault(); show(0); }
+    if (event.key === "End") { event.preventDefault(); show(spreads.length - 1); }
+    if (event.key === "Escape") { event.preventDefault(); closeBook(); }
+  });
+
+  book.addEventListener("touchstart", (event) => {
+    touchX = event.touches[0]?.clientX ?? null;
+  }, { passive: true });
+
+  book.addEventListener("touchend", (event) => {
+    if (touchX == null) return;
+    const dx = (event.changedTouches[0]?.clientX ?? touchX) - touchX;
+    touchX = null;
+    if (Math.abs(dx) > 55) show(index + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  document.querySelectorAll(".audio-btn").forEach((button) => {
+    const audio = button.nextElementSibling;
+    if (!audio || audio.tagName !== "AUDIO") return;
+    button.addEventListener("click", () => {
+      if (currentAudio && currentAudio !== audio) stopAudio();
+      if (audio.paused) {
+        currentAudio = audio;
+        audio.play().then(() => {
+          button.textContent = "❚❚ Pause";
+        }).catch(() => {
+          button.textContent = "▶ Read aloud";
+        });
+      } else {
+        audio.pause();
+        button.textContent = "▶ Read aloud";
+      }
+    });
+    audio.addEventListener("ended", () => {
+      button.textContent = "▶ Read aloud";
+      currentAudio = null;
+    });
+  });
+
+  show(0);
+})();
+</script>
+</body>
+</html>

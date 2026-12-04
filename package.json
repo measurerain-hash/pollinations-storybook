@@ -1,0 +1,26 @@
+{
+  "name": "pollinations-storybook",
+  "version": "1.0.0",
+  "description": "Agent skill that turns a one-line theme into an illustrated, read-aloud children's storybook using Pollinations text, image, and TTS models.",
+  "type": "module",
+  "bin": {
+    "storybook": "./scripts/build-storybook.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node scripts/build-storybook.mjs --demo --theme \"The Lantern Fox\" --out examples/lantern-fox-demo"
+  },
+  "keywords": [
+    "pollinations",
+    "agent-skills",
+    "storybook",
+    "children",
+    "tts",
+    "illustration",
+    "ai"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}
