@@ -6,6 +6,8 @@ An open [Agent Skills](https://agentskills.io) package that turns a one-line the
 
 ![Storybook Studio reader](docs/screenshot.png)
 
+**Live demo:** [open the generated example storybook](https://measurerain-hash.github.io/pollinations-storybook/demo/storybook.html) — a static, pre-generated book with images and narration.
+
 ## Why it exists
 
 Most image generators stop at one picture. A picture book needs a spine: a character who stays recognisable, a problem, six beats, a resolution, and a voice. Storybook Studio keeps that structure in one command and gives the agent a finished artifact instead of a pile of prompts.

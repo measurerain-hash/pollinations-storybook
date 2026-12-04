@@ -1,0 +1,49 @@
+{
+  "title": "Fenn Borrows the Moon",
+  "subtitle": "A brave little fox learns how to share the night.",
+  "dedication": "For moon-watchers everywhere, big and small.",
+  "characters": "Fenn is a small red fox with a pale cream muzzle and belly, dark button nose, and fluffy moss-green-tinted tail tip. He wears a tiny terracotta satchel with a cord strap and a simple dusk-blue scarf that flutters when he runs. The Moon is not a character with a face; it appears as a soft, glowing white-gold circle in the sky, casting gentle light.",
+  "spreads": [
+    {
+      "heading": "Fenn Needs a Glow",
+      "text": "On the edge of the mossy meadow, Fenn the little fox padded toward his favorite trail. Tonight the sky looked shy—only a thin smudge of moonlight peeked through. “How will I find my way?” he wondered, ears drooping. His satchel felt too empty, as if it couldn’t hold enough light.",
+      "imagePrompt": "A small red fox with a cream muzzle and belly, terracotta satchel, and dusk-blue scarf stands on a mossy meadow at night under a very dim moon; warm limited palette, soft gouache with visible paper grain; his ears look worried; gentle lantern light nearby but the sky moon is barely visible; dusk blue sky, moss green ground, quiet mood"
+    },
+    {
+      "heading": "A Quiet Idea",
+      "text": "Fenn stared up until his eyes felt sparkly. Then he spotted dew on a leaf that shone like a tiny lantern. “If I can borrow a little light,” he thought, “maybe I can borrow the moon, too.” He tiptoed closer to the hill where the moonlight pooled, careful not to startle the shadows.",
+      "imagePrompt": "Fenn stands on a small hill overlooking a meadow, looking up toward the moon; dew on nearby leaves reflects light like tiny lanterns; his terracotta satchel hangs from his shoulder; dusk blue sky with a faint but present moon glow; mood is hopeful, soft and quiet; gentle lantern light at the ground"
+    },
+    {
+      "heading": "The Borrowing",
+      "text": "With a careful paw, Fenn reached for the moonlight that slid across the grass like silver water. “Just for a moment,” he promised the night. The light tugged at his scarf, and he felt it—cool, round, and bright—gathering into something he could carry.",
+      "imagePrompt": "Fenn reaches upward with one paw toward a ribbon of moonlight across the grass; the moonlight gathers into a soft glowing circle near his paws as if he’s carrying it; his dusk-blue scarf lifts slightly; moss green ground, terracotta satchel, cream muzzle visible; warm lantern light mixes with cool moon glow; magical but gentle mood"
+    },
+    {
+      "heading": "Light for His Path",
+      "text": "Fenn trotted along the trail, using the borrowed glow like a friendly lantern. The roots, stones, and sleepy mushrooms looked less scary now. He stopped to help a beetle turn over a leaf, and his light made the beetle’s shiny back glimmer.",
+      "imagePrompt": "Fenn walks along a winding forest path through moss and mushrooms, carrying a small floating glow of moonlight in front of him; he pauses beside a tiny beetle on its side near a lifted leaf; warm lantern light and moon glow illuminate softly; gentle, caring mood; soft gouache, paper grain, dusk blue trees"
+    },
+    {
+      "heading": "The Moon Notices",
+      "text": "Soon the borrowed light began to feel heavy, like holding a breath too long. In the sky, the moon seemed thinner again. Fenn glanced up and realized what he’d taken wasn’t a toy—it was part of the night’s own care.",
+      "imagePrompt": "Fenn slows on the trail and looks up toward the sky; the floating glow near him has dimmed slightly and looks heavier; above, the moon looks reduced compared to earlier; Fenn’s expression shifts from proud to thoughtful; dusk blue sky, moss green forest, lantern light flicker, gentle mood"
+    },
+    {
+      "heading": "Back to the Sky",
+      "text": "Fenn set the glowing light on the grass, right where the moonbeam had first touched. The light slid upward, smooth as silk, and the moon returned to its full, steady shine. “Thanks,” the night seemed to say. Fenn curled in his scarf, happy to be guided without taking more than he needed.",
+      "imagePrompt": "Fenn kneels on the mossy grass and carefully places the small floating moon glow onto the moonbeam spot; the light slides upward into the sky where the moon looks full again; Fenn relaxes, curling in his dusk-blue scarf with contentment; warm lantern light, soft moon glow, tranquil ending mood; no text, no watermark"
+    }
+  ],
+  "meta": {
+    "theme": "A small fox who borrows the moon",
+    "age": "6-8",
+    "art": "gouache",
+    "pages": 6,
+    "demo": false,
+    "textModel": "openai/gpt-5.4-nano",
+    "imageModel": "tongyi-mai/z-image-turbo",
+    "ttsModel": "openai/tts-1",
+    "generatedAt": "2026-12-04T14:22:19.390Z"
+  }
+}
