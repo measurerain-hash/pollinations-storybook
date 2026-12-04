@@ -8,6 +8,15 @@ An open [Agent Skills](https://agentskills.io) package that turns a one-line the
 
 **Live demo:** [open the generated example storybook](https://measurerain-hash.github.io/pollinations-storybook/demo/storybook.html) — a static, pre-generated book with images and narration.
 
+### More examples
+
+| Example | Spreads | Art style | Narration | Live demo |
+|---|---|---|---|---|
+| Lantern Fox | 6 | gouache | yes | [open](https://measurerain-hash.github.io/pollinations-storybook/demo/storybook.html) |
+| Milo’s Moon Kite | 4 | papercut | no | [open](https://measurerain-hash.github.io/pollinations-storybook/demo-papercut/storybook.html) |
+
+![Papercut example](docs/screenshot-papercut.png)
+
 ## Why it exists
 
 Most image generators stop at one picture. A picture book needs a spine: a character who stays recognisable, a problem, six beats, a resolution, and a voice. Storybook Studio keeps that structure in one command and gives the agent a finished artifact instead of a pile of prompts.

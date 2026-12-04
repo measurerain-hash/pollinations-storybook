@@ -1,0 +1,39 @@
+{
+  "title": "Milo’s Moon Kite",
+  "subtitle": "A little boy and a moon kite find their sky-tidy way.",
+  "dedication": "For dreamers who love gentle wonders.",
+  "characters": "Milo is a small brown-furred puppy with floppy ears and bright amber eyes. He wears a simple forest-green hoodie with white drawstrings and tan paws. Beside him is his best friend, a curious silver tabby cat with green eyes and a fluffy tail, wearing a tiny red bandanna. Both characters are drawn in a friendly, round style with soft, layered papercut shapes; Milo carries a small wooden kite spool tied with a pale string, and the cat watches closely with whiskers slightly forward.",
+  "spreads": [
+    {
+      "heading": "Milo and the windy sky",
+      "text": "Milo dashed outside with his moon kite. The sky was bright, and a ribbon of wind wiggled through the trees. “Ready?” he asked. But when Milo took a step, the kite string slipped from the spool and tangled around his paw.",
+      "imagePrompt": "Layered papercut collage illustration in warm cream and forest green palette: Milo, a small brown-furred puppy with floppy ears and amber eyes in a forest-green hoodie, stands on a grassy backyard at dusk. A silver tabby cat with green eyes and a red bandanna watches beside him. Milo holds a wooden kite spool with pale string, which is tangled around one tan paw. Windy leaves swirl in the background, soft drop shadows, bold simple shapes, textured cardstock, no text."
+    },
+    {
+      "heading": "Un-tangling time",
+      "text": "The cat padded closer, calm and careful. Together they followed the string one loop at a time. Milo sat still. Snip, untwist, lift—until the pale string slid free and the moon kite fluttered softly like a quiet smile.",
+      "imagePrompt": "Same characters and visuals: Milo sits on the grass with his paw lifted slightly, looking hopeful. The cat crouches beside him, one paw near the string, whiskers forward. The tangled string is shown as looping ribbons that are gradually separated, with the moon kite partially visible, hovering near Milo’s hands. Evening trees and gentle gust lines swirl in the background; warm cream and forest green palette, layered papercut collage, textured cardstock, soft drop shadows, no text."
+    },
+    {
+      "heading": "Up it goes!",
+      "text": "Milo held the spool tight and took one brave step forward. He let the string slip through his paws with the wind. The moon kite lifted—first a little, then higher—until it sailed above the trees. Milo and the cat laughed quietly, watching it dance.",
+      "imagePrompt": "Layered papercut collage: Milo stands leaning slightly forward, forest-green hoodie fluttering at the edges, holding the wooden spool while the pale string streams upward. The moon kite is fully visible above, shaped like a pale moon with simple cutout details, catching the wind. The silver tabby cat stands behind Milo with a pleased expression, tail lifted. Background shows trees with layered cutout leaves and flowing gust lines; warm cream/forest green palette, textured cardstock, soft drop shadows, no text."
+    },
+    {
+      "heading": "A sky-tidy lesson",
+      "text": "When the wind slowed, Milo didn’t yank the string. He kept it gentle, winding the spool back together. The cat gave a proud purr. “Even tangles can turn into flight,” Milo said, hugging his moon kite close.",
+      "imagePrompt": "Same characters and details: Milo kneels on the grass, carefully winding the pale string back onto the wooden spool, his amber eyes focused and kind. The silver tabby cat sits nearby, relaxed and happy, red bandanna tucked neatly. The moon kite rests against Milo’s leg, upright and calm, with a soft flutter at the edges. Evening sky is clear with a warm glow near the horizon; layered papercut collage, warm cream and forest green palette, textured cardstock, soft drop shadows, no text."
+    }
+  ],
+  "meta": {
+    "theme": "A moon kite for Milo",
+    "age": "3-5",
+    "art": "papercut",
+    "pages": 4,
+    "demo": false,
+    "textModel": "openai/gpt-5.4-nano",
+    "imageModel": "tongyi-mai/z-image-turbo",
+    "ttsModel": "openai/tts-1",
+    "generatedAt": "2026-12-04T14:29:54.005Z"
+  }
+}
