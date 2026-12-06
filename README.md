@@ -83,7 +83,7 @@ output/lantern-fox/
 | Illustrations | `tongyi-mai/z-image-turbo` | `GET https://gen.pollinations.ai/image/{prompt}` |
 | Narration | `openai/tts-1` | `POST https://gen.pollinations.ai/v1/audio/speech` |
 
-All three are `paid_only: false` at the time of writing. Requests use the caller's own Pollinations balance via `POLLINATIONS_API_KEY` or `polli auth token`.
+All three are `paid_only: false` at the time of writing. Requests use the caller's own Pollinations balance via `POLLINATIONS_API_KEY`, or the `apiKey` that `polli auth login` stores in `~/.pollinations/credentials.json`.
 
 ## Art styles
 
